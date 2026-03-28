@@ -454,61 +454,6 @@ def _inline_resources(filsti: str):
     print("  Alle eksterne ressourcer embedded (offline-kompatibel).")
 
 
-# # ---------------------------------------------------------------------------
-# # Email
-# # ---------------------------------------------------------------------------
-
-# def send_email(filsti: str, modtager: str):
-#     """Send kortet som vedhæftet HTML-fil via SMTP."""
-#     smtp_host = os.environ.get("SMTP_HOST", "")
-#     smtp_port = int(os.environ.get("SMTP_PORT", "587"))
-#     smtp_user = os.environ.get("SMTP_USER", "")
-#     smtp_pass = os.environ.get("SMTP_PASS", "")
-#     smtp_fra = os.environ.get("SMTP_FROM", smtp_user)
-
-#     if not all([smtp_host, smtp_user, smtp_pass]):
-#         print(
-#             "\n  Email ikke konfigureret. Tilføj til .env:\n"
-#             "    SMTP_HOST=smtp.gmail.com\n"
-#             "    SMTP_PORT=587\n"
-#             "    SMTP_USER=din@email.com\n"
-#             "    SMTP_PASS=dit-app-password\n"
-#         )
-#         return
-
-#     print(f"\n  Sender kort til {modtager}...")
-
-#     besked = email.mime.multipart.MIMEMultipart()
-#     besked["From"] = smtp_fra
-#     besked["To"] = modtager
-#     besked["Subject"] = "Skattejagt-kort"
-
-#     brødtekst = (
-#         "Her er dit skattejagt-kort.\n\n"
-#         "Åbn den vedhæftede HTML-fil i en browser på din telefon.\n"
-#         "Brug GPS-knappen for at se din position.\n"
-#         "Tryk på en markør for hint og AI-analyse.\n"
-#         "Tryk 'Navigér hertil' for walking directions.\n"
-#     )
-#     besked.attach(email.mime.text.MIMEText(brødtekst, "plain", "utf-8"))
-
-#     filnavn = os.path.basename(filsti)
-#     with open(filsti, "r", encoding="utf-8") as f:
-#         vedhæft = email.mime.base.MIMEBase("text", "html")
-#         vedhæft.set_payload(f.read().encode("utf-8"))
-#         email.encoders.encode_base64(vedhæft)
-#         vedhæft.add_header("Content-Disposition", f"attachment; filename={filnavn}")
-#         besked.attach(vedhæft)
-
-#     try:
-#         with smtplib.SMTP(smtp_host, smtp_port) as server:
-#             server.starttls()
-#             server.login(smtp_user, smtp_pass)
-#             server.send_message(besked)
-#         print(f"  Sendt til {modtager}.")
-#     except Exception as e:
-#         print(f"  Email-fejl: {e}")
-
 
 # ---------------------------------------------------------------------------
 # Lokal server, tunnel og QR-kode
