@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+skattejagt_kort.html
+page.html
+wayback.html
+*.html
+!.env.example
+/wayback_files
+/Danmarks Største Skattejagt _ Sådan deltager du_files
